@@ -1,0 +1,1115 @@
+{
+  "datasets": [
+    {
+      "name": "brighttv_viewership",
+      "displayName": "BrightTV Viewership (CSV)",
+      "config": {
+        "source": "bright_tv_dataset.bright_tv_case_study.brighttv_csv",
+        "measures": [
+          {
+            "name": "Watch Sessions",
+            "expr": "COUNT(1)"
+          },
+          {
+            "name": "Total Watch Hours",
+            "expr": "SUM(Duration_hours)"
+          },
+          {
+            "name": "Total Watch Seconds",
+            "expr": "SUM(Duration_seconds)"
+          },
+          {
+            "name": "Avg Session Seconds",
+            "expr": "AVG(Duration_seconds)"
+          },
+          {
+            "name": "Unique Viewers",
+            "expr": "COUNT(DISTINCT Sub_ID)"
+          }
+        ],
+        "version": "1.1",
+        "comment": "BrightTV viewership analytics from the uploaded brighttv CSV extract",
+        "dimensions": [
+          {
+            "expr": "Sex"
+          },
+          {
+            "expr": "Ethnicity"
+          },
+          {
+            "expr": "Age_group"
+          },
+          {
+            "expr": "Regions"
+          },
+          {
+            "expr": "Day_name"
+          },
+          {
+            "expr": "Month_name"
+          },
+          {
+            "expr": "Day_classification"
+          },
+          {
+            "expr": "Time_of_day"
+          },
+          {
+            "expr": "Screen_time_bucket"
+          },
+          {
+            "expr": "Tv_channel"
+          },
+          {
+            "expr": "Hour_of_day"
+          },
+          {
+            "expr": "Event_year"
+          },
+          {
+            "expr": "Watch_date"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "c2df220d",
+      "displayName": "Brighttv Databricks Dashboard",
+      "layout": [
+        {
+          "widget": {
+            "name": "dashboard_header",
+            "spec": {
+              "widgetType": "text",
+              "version": 1,
+              "encodings": {
+                "text": {
+                  "lines": [
+                    "# BrightTV Analytics\n",
+                    "\n",
+                    "Audience and viewing behavior across channels, regions, and viewer segments"
+                  ],
+                  "fields": []
+                }
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "counter_sessions",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "brighttv_viewership",
+                  "fields": [
+                    {
+                      "name": "measure(Watch Sessions)",
+                      "expression": "MEASURE(`Watch Sessions`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Watch Sessions"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Watch Sessions)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "counter_hours",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "brighttv_viewership",
+                  "fields": [
+                    {
+                      "name": "measure(Total Watch Hours)",
+                      "expression": "MEASURE(`Total Watch Hours`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Total Watch Hours"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Total Watch Hours)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 3,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "counter_viewers",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "brighttv_viewership",
+                  "fields": [
+                    {
+                      "name": "measure(Unique Viewers)",
+                      "expression": "MEASURE(`Unique Viewers`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Unique Viewers"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Unique Viewers)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "counter_avg_duration",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "brighttv_viewership",
+                  "fields": [
+                    {
+                      "name": "measure(Avg Session Seconds)",
+                      "expression": "MEASURE(`Avg Session Seconds`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Avg Session (seconds)"
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Avg Session Seconds)",
+                  "rowNumber": 0
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 9,
+            "y": 2,
+            "width": 3,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_channel_hours",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "brighttv_viewership",
+                  "fields": [
+                    {
+                      "name": "Tv_channel",
+                      "expression": "`Tv_channel`"
+                    },
+                    {
+                      "name": "measure(Total Watch Hours)",
+                      "expression": "MEASURE(`Total Watch Hours`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Watch Hours by TV Channel"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Tv_channel",
+                  "displayName": "Tv_channel",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Total Watch Hours)",
+                  "displayName": "Total Watch Hours",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Tv_channel",
+                  "displayName": "Tv_channel",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "line_hour_of_day",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "brighttv_viewership",
+                  "fields": [
+                    {
+                      "name": "Hour_of_day",
+                      "expression": "`Hour_of_day`"
+                    },
+                    {
+                      "name": "measure(Total Watch Hours)",
+                      "expression": "MEASURE(`Total Watch Hours`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Viewing by Hour of Day"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "Hour_of_day",
+                  "displayName": "Hour_of_day",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Total Watch Hours)",
+                  "displayName": "Total Watch Hours",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Hour_of_day",
+                  "displayName": "Hour_of_day",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 4,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_region_hours",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "brighttv_viewership",
+                  "fields": [
+                    {
+                      "name": "Regions",
+                      "expression": "`Regions`"
+                    },
+                    {
+                      "name": "measure(Total Watch Hours)",
+                      "expression": "MEASURE(`Total Watch Hours`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Watch Hours by Region"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Regions",
+                  "displayName": "Regions",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Total Watch Hours)",
+                  "displayName": "Total Watch Hours",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Regions",
+                  "displayName": "Regions",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "pie_age_group",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "brighttv_viewership",
+                  "fields": [
+                    {
+                      "name": "measure(Watch Sessions)",
+                      "expression": "MEASURE(`Watch Sessions`)"
+                    },
+                    {
+                      "name": "Age_group",
+                      "expression": "`Age_group`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Sessions by Age Group"
+              },
+              "version": 3,
+              "widgetType": "pie",
+              "encodings": {
+                "angle": {
+                  "fieldName": "measure(Watch Sessions)",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "displayName": "Watch Sessions"
+                },
+                "color": {
+                  "fieldName": "Age_group",
+                  "displayName": "Age_group",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 9,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_screen_time_bucket",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "brighttv_viewership",
+                  "fields": [
+                    {
+                      "name": "Screen_time_bucket",
+                      "expression": "`Screen_time_bucket`"
+                    },
+                    {
+                      "name": "measure(Watch Sessions)",
+                      "expression": "MEASURE(`Watch Sessions`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Sessions by Screen Time Bucket"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Screen_time_bucket",
+                  "displayName": "Screen_time_bucket",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Watch Sessions)",
+                  "displayName": "Watch Sessions",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Screen_time_bucket",
+                  "displayName": "Screen_time_bucket",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 9,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_time_of_day",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "brighttv_viewership",
+                  "fields": [
+                    {
+                      "name": "Time_of_day",
+                      "expression": "`Time_of_day`"
+                    },
+                    {
+                      "name": "measure(Total Watch Hours)",
+                      "expression": "MEASURE(`Total Watch Hours`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Watch Hours by Time of Day"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Time_of_day",
+                  "displayName": "Time_of_day",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Total Watch Hours)",
+                  "displayName": "Total Watch Hours",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Time_of_day",
+                  "displayName": "Time_of_day",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_sex",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "brighttv_viewership",
+                  "fields": [
+                    {
+                      "name": "Sex",
+                      "expression": "`Sex`"
+                    },
+                    {
+                      "name": "measure(Total Watch Hours)",
+                      "expression": "MEASURE(`Total Watch Hours`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Watch Hours by Sex"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Sex",
+                  "displayName": "Sex",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Total Watch Hours)",
+                  "displayName": "Total Watch Hours",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Sex",
+                  "displayName": "Sex",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 14,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "bar_ethnicity",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "brighttv_viewership",
+                  "fields": [
+                    {
+                      "name": "Ethnicity",
+                      "expression": "`Ethnicity`"
+                    },
+                    {
+                      "name": "measure(Total Watch Hours)",
+                      "expression": "MEASURE(`Total Watch Hours`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Watch Hours by Ethnicity"
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Ethnicity",
+                  "displayName": "Ethnicity",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Total Watch Hours)",
+                  "displayName": "Total Watch Hours",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "Ethnicity",
+                  "displayName": "Ethnicity",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 14,
+            "width": 4,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "line_monthly_trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "brighttv_viewership",
+                  "fields": [
+                    {
+                      "name": "monthly(Watch_date)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `Watch_date`)"
+                    },
+                    {
+                      "name": "measure(Total Watch Hours)",
+                      "expression": "MEASURE(`Total Watch Hours`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Monthly Viewing Trend"
+              },
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "monthly(Watch_date)",
+                  "displayName": "Month",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Total Watch Hours)",
+                  "displayName": "Total Watch Hours",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 19,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "table_channel_summary",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "brighttv_viewership",
+                  "fields": [
+                    {
+                      "name": "Tv_channel",
+                      "expression": "`Tv_channel`"
+                    },
+                    {
+                      "name": "measure(Watch Sessions)",
+                      "expression": "MEASURE(`Watch Sessions`)"
+                    },
+                    {
+                      "name": "measure(Total Watch Hours)",
+                      "expression": "MEASURE(`Total Watch Hours`)"
+                    },
+                    {
+                      "name": "measure(Unique Viewers)",
+                      "expression": "MEASURE(`Unique Viewers`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": "Channel Summary"
+              },
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "Tv_channel"
+                  },
+                  {
+                    "fieldName": "measure(Watch Sessions)"
+                  },
+                  {
+                    "fieldName": "measure(Total Watch Hours)"
+                  },
+                  {
+                    "fieldName": "measure(Unique Viewers)"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 19,
+            "width": 6,
+            "height": 5
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    },
+    {
+      "name": "global_filters",
+      "displayName": "Global Filters",
+      "layout": [
+        {
+          "widget": {
+            "name": "filter_region",
+            "queries": [
+              {
+                "name": "dashboards/01f1de0e2bc41ebca93ab9d10e631c2f/datasets/01f1de0e95501430b78cf1e9d582bfc3_Regions",
+                "query": {
+                  "datasetName": "brighttv_viewership",
+                  "fields": [
+                    {
+                      "name": "Regions",
+                      "expression": "`Regions`"
+                    },
+                    {
+                      "name": "Regions_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Region"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Regions",
+                    "queryName": "dashboards/01f1de0e2bc41ebca93ab9d10e631c2f/datasets/01f1de0e95501430b78cf1e9d582bfc3_Regions"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_age_group",
+            "queries": [
+              {
+                "name": "dashboards/01f1de0e2bc41ebca93ab9d10e631c2f/datasets/01f1de0e95501430b78cf1e9d582bfc3_Age_group",
+                "query": {
+                  "datasetName": "brighttv_viewership",
+                  "fields": [
+                    {
+                      "name": "Age_group",
+                      "expression": "`Age_group`"
+                    },
+                    {
+                      "name": "Age_group_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Age Group"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Age_group",
+                    "queryName": "dashboards/01f1de0e2bc41ebca93ab9d10e631c2f/datasets/01f1de0e95501430b78cf1e9d582bfc3_Age_group"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_sex",
+            "queries": [
+              {
+                "name": "dashboards/01f1de0e2bc41ebca93ab9d10e631c2f/datasets/01f1de0e95501430b78cf1e9d582bfc3_Sex",
+                "query": {
+                  "datasetName": "brighttv_viewership",
+                  "fields": [
+                    {
+                      "name": "Sex",
+                      "expression": "`Sex`"
+                    },
+                    {
+                      "name": "Sex_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Sex"
+              },
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Sex",
+                    "queryName": "dashboards/01f1de0e2bc41ebca93ab9d10e631c2f/datasets/01f1de0e95501430b78cf1e9d582bfc3_Sex"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 1,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter_watch_date",
+            "queries": [
+              {
+                "name": "dashboards/01f1de0e2bc41ebca93ab9d10e631c2f/datasets/01f1de0e95501430b78cf1e9d582bfc3_Watch_date",
+                "query": {
+                  "datasetName": "brighttv_viewership",
+                  "fields": [
+                    {
+                      "name": "Watch_date",
+                      "expression": "`Watch_date`"
+                    },
+                    {
+                      "name": "Watch_date_associativity",
+                      "expression": "COUNT_IF(`associative_filter_predicate_group`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "frame": {
+                "showTitle": true,
+                "title": "Watch Date"
+              },
+              "widgetType": "filter-date-range-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Watch_date",
+                    "queryName": "dashboards/01f1de0e2bc41ebca93ab9d10e631c2f/datasets/01f1de0e95501430b78cf1e9d582bfc3_Watch_date"
+                  }
+                ]
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 6,
+            "width": 1,
+            "height": 2
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_GLOBAL_FILTERS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "visualizationColors": [
+        "#15AFDD",
+        "#2375A8",
+        "#52A870",
+        "#C85070",
+        "#C89930"
+      ],
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}

@@ -5,7 +5,7 @@ WITH Base_viewership AS
               From_UTC_Timestamp(RecordDate2, 'Africa/Johannesburg') AS RecordDate_SAST,--converting timestamp to SA time 
 	          Channel2,
              `Duration 2`
-FROM brighttv.data.viewership 
+FROM bright_tv_dataset.bright_tv_case_study.bright_tv_viewership 
 ),
 
 Cleaned_viewership AS
@@ -25,10 +25,10 @@ Cleaned_viewership AS
 
         date_format(RecordDate_SAST, 'HH:mm:ss') AS Watch_time,--converting date format to time
     CASE
-        WHEN watch_time BETWEEN '00:00:00' AND '05:59:59' THEN '01. Midnight'
-        WHEN watch_time BETWEEN '06:00:00' AND '11:59:59' THEN '02. Morning'
-        WHEN watch_time BETWEEN '12:00:00' AND '16:59:59' THEN '03. Afternoon'
-        WHEN watch_time BETWEEN '17:00:00' AND '23:59:59' THEN '04. Evening'
+        WHEN date_format(RecordDate_SAST, 'HH:mm:ss') BETWEEN '00:00:00' AND '05:59:59' THEN '01. Midnight'
+        WHEN date_format(RecordDate_SAST, 'HH:mm:ss') BETWEEN '06:00:00' AND '11:59:59' THEN '02. Morning'
+        WHEN date_format(RecordDate_SAST, 'HH:mm:ss') BETWEEN '12:00:00' AND '16:59:59' THEN '03. Afternoon'
+        WHEN date_format(RecordDate_SAST, 'HH:mm:ss') BETWEEN '17:00:00' AND '23:59:59' THEN '04. Evening'
     END AS Time_of_day,
 
     
@@ -47,9 +47,9 @@ Cleaned_viewership AS
         ) AS Duration_seconds,    
 
     CASE
-        WHEN Duration_seconds BETWEEN 300 AND 1800 THEN '01. Low Usage (<30 min)'
-        WHEN Duration_seconds BETWEEN 1801 AND 3599 THEN '02. Medium Usage (<60 min)'
-        WHEN Duration_seconds >= 3600 THEN '03. High Usage (>60 min)'
+        WHEN (HOUR(TO_TIMESTAMP(`Duration 2`, 'HH:mm:ss')) * 3600 + MINUTE(TO_TIMESTAMP(`Duration 2`, 'HH:mm:ss')) * 60 + SECOND(TO_TIMESTAMP(`Duration 2`, 'HH:mm:ss'))) BETWEEN 300 AND 1800 THEN '01. Low Usage (<30 min)'
+        WHEN (HOUR(TO_TIMESTAMP(`Duration 2`, 'HH:mm:ss')) * 3600 + MINUTE(TO_TIMESTAMP(`Duration 2`, 'HH:mm:ss')) * 60 + SECOND(TO_TIMESTAMP(`Duration 2`, 'HH:mm:ss'))) BETWEEN 1801 AND 3599 THEN '02. Medium Usage (<60 min)'
+        WHEN (HOUR(TO_TIMESTAMP(`Duration 2`, 'HH:mm:ss')) * 3600 + MINUTE(TO_TIMESTAMP(`Duration 2`, 'HH:mm:ss')) * 60 + SECOND(TO_TIMESTAMP(`Duration 2`, 'HH:mm:ss'))) >= 3600 THEN '03. High Usage (>60 min)'
         ELSE '04. No Usage'
     END AS Screen_time_bucket, 
 
